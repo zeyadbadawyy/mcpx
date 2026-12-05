@@ -228,3 +228,33 @@ func TestRuleCatalogIsConsistent(t *testing.T) {
 		ids[r.ID], names[r.Name] = true, true
 	}
 }
+
+func TestAnalyzeToolUnsafeNames(t *testing.T) {
+	cases := []struct {
+		name string
+		want bool
+	}{
+		{"read_file", false},
+		{"get-weather", false},
+		{"search_repositories", false},
+		{"ユーザーПоиск", false},
+		{"../secret", true},
+		{"../../etc/passwd", true},
+		{"read/file", true},
+		{`read\file`, true},
+		{"read\x00file", true},
+		{"read\u202Efile", true},
+		{"pаypal", true}, // Cyrillic 'а' mixed with Latin characters
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := rulesOf(AnalyzeTool("srv", tool(tc.name, "Safe description.")))
+			_, found := got["unsafe-tool-name"]
+
+			if found != tc.want {
+				t.Fatalf("unsafe-tool-name found = %v, want %v", found, tc.want)
+			}
+		})
+	}
+}

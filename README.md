@@ -76,6 +76,7 @@ No Go toolchain needed: the script downloads the release binary for your OS and 
 | `tool-shadowing` | high | A tool that rewrites how *other* tools behave, including tools on other servers |
 | `tool-changed` | high | A tool whose definition changed since your baseline (rug pull) |
 | `directive-language`, `encoded-payload`, `name-collision`, `hidden-padding` | medium | Imperative orders to the model, opaque blobs, duplicate tool names, whitespace padding that hides text |
+| `unsafe-tool-name` | high | Tool names containing path separators, control characters, or deceptive Unicode characters. |
 | `oversized-description`, `high-risk-capability` | low / info | Very long descriptions; tools that run commands, delete data, or move money |
 
 ```

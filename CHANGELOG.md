@@ -104,6 +104,8 @@ release includes everything since the project started.
 
 ### Added
 
+- `mcpx scan`: detects unsafe tool names containing path separators,
+  control characters, or deceptive Unicode characters.
 - Release builds: prebuilt binaries for Linux, macOS and Windows (amd64 and
   arm64) with SHA-256 checksums, a multi-arch image at
   `ghcr.io/rohitgollarahalli/mcpx` (distroless, non-root), and `install.sh`,
